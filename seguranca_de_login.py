@@ -26,5 +26,19 @@ def verify_integrity_login(sucesso: bool = False) -> bool:
             "INSERT INTO controle_tentativas (chave, tentativas, bloqueado) VALUES (?, ?, ?)",
             (CHAVE_CONTROLE, tentativas, bloqueado),
         )
-    print(resultados)
-conexao.close()
+    else: 
+        tentativas,bloqueado = linha 
+    if bloqueado:
+        print(f"bloqueado, atingiu o maximo de {max_tentivas} tentativas")
+        conexao.commit()
+        conexao.close()
+        return True
+    if sucesso:
+        print("senha correta!")
+        cursor.execute(
+            "UPDATE controle_tentativas SET tentativas = 0, bloqueado = 0 WHERE chave = ?",
+            (CHAVE_CONTROLE,),
+        )
+        conexao.commit()
+        conexao.close()
+        return False

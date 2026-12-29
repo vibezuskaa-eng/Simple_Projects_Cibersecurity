@@ -2,14 +2,14 @@ import hashlib
 import hmac
 from pathlib import Path
 def calcular_hash(caminho_file: str, block_size: int = 65536) -> str:
-    sha = hashlib.sha256()
-    file = Path(r"/home/vinicius/Documents/Python/projetos_aleatorios/gerador_de_hash.py")
+    sha256 = hashlib.sha256()
+    file = Path(caminho_file)
     if not file.is_file:
-        raise FileNotFoundError("Error, file not found!")
+        raise FileNotFoundError(f"Error, file not found! {caminho_file}")
     
     with file.open("rb") as f:
         while bloco := f.read(block_size):
-            sha.update(bloco)
+            sha256.update(bloco)
 
     return sha256.hexdigest()
 

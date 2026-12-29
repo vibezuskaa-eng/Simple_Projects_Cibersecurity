@@ -19,6 +19,12 @@ def verify_integrity_login(sucesso: bool = False) -> bool:
     "SELECT tentativas, bloqueado FROM controle_tentativas WHERE chave = ?",
         (CHAVE_CONTROLE,),
     )
-    resultados = cursor.fetchall()
+    linha = cursor.fetchone()
+    if linha is None:
+        tentativas, bloqueado =  0, 0
+        cursor.execute(
+            "INSERT INTO controle_tentativas (chave, tentativas, bloqueado) VALUES (?, ?, ?)",
+            (CHAVE_CONTROLE, tentativas, bloqueado),
+        )
     print(resultados)
 conexao.close()

@@ -8,9 +8,7 @@ def cesar_cypher(texto: str, deslocament: int, decifrar:bool=False) -> str:
                 c = ord(corrente) - 65 + deslocament
                 if c >= 26:
                     c = c % 26                
-                c = chr(c + 65)
-
-
+                c = chr(c + 65)    
             else:
                 c = ord(corrente) - 97 + deslocament
                 if c >= 26:

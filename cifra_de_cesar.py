@@ -14,8 +14,24 @@ def cesar_cypher(texto: str, deslocament: int, decifrar:bool=False) -> str:
                 if c >= 26:
                     c = c % 26  
                 c = chr(c + 97)
-        if c == -30:
-                c = " "
-        result.append(c)
+            result.append(c)
+        else:
+            if corrente.isnumeric() or corrente.isspace():
+                result.append(corrente)
     return ''.join(result)
-print(cesar_cypher("abCde", 3))
+def cesar_cypher_descrypter(texto: str, deslocament: int) -> str:
+    result = []
+    deslocament = 1
+    complexity_language =  ["que", "não", "com", "uma", "você", "sim"]
+    for corrente, numerico in texto.lower():
+        c = ord(corrente) - 97 + deslocament
+        if c >= 26:
+            c = c % 26  
+        c = chr(c + 97)
+        if corrente.isalpha and numerico == 3:
+            
+            if c >= 26:
+                c = c % 26  
+            c = chr(c + 97)
+        
+txt = cesar_cypher("abCd e", 3)

@@ -19,9 +19,8 @@ def cesar_cypher(texto: str, deslocament: int, decifrar:bool=False) -> str:
             if corrente.isnumeric() or corrente.isspace():
                 result.append(corrente)
     return ''.join(result)
-def cesar_cypher_descrypter(texto: str, deslocament: int) -> str:
+def cesar_cypher_descrypter(texto: str, deslocament: int(1), decifrar: bool= False) -> str:
     result = []
-    deslocament = 1
     complexity_language =  ["que", "não", "com", "uma", "você", "sim"]
     for corrente, numerico in texto.lower():
         c = ord(corrente) - 97 + deslocament
@@ -29,9 +28,10 @@ def cesar_cypher_descrypter(texto: str, deslocament: int) -> str:
             c = c % 26  
         c = chr(c + 97)
         if corrente.isalpha and numerico == 3:
-            
-            if c >= 26:
-                c = c % 26  
-            c = chr(c + 97)
-        
+            "".join(c)
+            if c in complexity_language:
+                deslocament = deslocament
+            else:
+                deslocament += 1
+
 txt = cesar_cypher("abCd e", 3)

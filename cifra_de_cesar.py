@@ -3,10 +3,12 @@ def cesar_cypher(texto: str, deslocament: int, decifrar:bool=False) -> str:
         deslocament = -deslocament
     result = []
     for corrente in texto:
-        c = ord(corrente.upper()) - 65 + deslocament
-
-        print(c)
-        result.append(corrente)
+        c = ord(corrente.upper()) - 65 + deslocament 
+        c.replace("#", "")
+        if c >= 26:
+            c = c % 26
+        c = chr(c + 65)
         
-print(cesar_cypher("AA", 3))
-print(ord("A"))
+        result.append(c)
+    return ''.join(result)
+print(cesar_cypher("z a", 3))

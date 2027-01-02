@@ -45,4 +45,8 @@ def cesar_cypher_descrypter(texto: str) -> str:
 
 txt = cesar_cypher("A rotina nas grandes cidades costuma seguir um ritmo acelerado. Logo cedo, as ruas ficam cheias de pessoas indo para o trabalho ou para a escola, enquanto o comércio começa a abrir as portas. O barulho do trânsito se mistura com as conversas nos pontos de ônibus e nas padarias."
 "Ao longo do dia, cada um tenta dar conta de seus compromissos e resolver os imprevistos que surgem pelo caminho. Apesar da pressa, muita gente ainda encontra tempo para uma pausa rápida para o café ou para trocar algumas palavras com colegas e vizinhos."
-"Quando a noite chega, o movimento diminui aos poucos. As luzes das casas e dos prédios se acendem, e a cidade ganha um clima mais calmo, marcando o fim de mais um dia comum e o preparo para o próximo.", 3)
+"Quando a noite chega, o movimento diminui aos poucos. As luzes das casas e dos prédios se acendem, e a cidade ganha um clima mais calmo, marcando o fim de mais um dia comum e o preparo para o próximo.", 
+8)
+print("Criptografado:", txt)
+
+print("Descriptografado:", cesar_cypher_descrypter(txt))
